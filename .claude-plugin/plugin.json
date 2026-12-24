@@ -4,6 +4,8 @@
   "version": "0.1.3",
   "description": "Finds YouTube videos that look too alike by comparing titles, thumbnails and scripts, then helps you make the next one different.",
   "author": { "name": "Samosame" },
+  "homepage": "https://github.com/Iamwafiq/samosame",
+  "repository": "https://github.com/Iamwafiq/samosame",
   "license": "MIT",
   "keywords": ["youtube", "creators", "repetitive-content", "titles", "thumbnails", "scripts", "channel-audit", "hindi", "hinglish"]
 }
