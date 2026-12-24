@@ -33,7 +33,37 @@ class Channels(unittest.TestCase):
     def test_show_format_is_branding(self):
         res, _ = run("review", os.path.join(DATA, "hold_series.json"))
         self.assertEqual(res["lookalikes"], 0)
-        self.assertTrue(res["style_only"])
+        self.assertTrue(res["style_only"] or any(g["may_be_a_show"] for g in res["similar_titles"]))
+
+
+class Titles(unittest.TestCase):
+    LOOK = {"background": "white", "subject": "drawing", "position": "right", "text_amount": "3-5-words", "text_colour": "black"}
+    TITLES = ["The strangest bridges of the ancient world", "Why bakers feared the king", "The strangest bridges of the modern world",
+              "A quiet night in a lighthouse", "How salt built three cities", "The clock nobody could stop"]
+
+    def review(self, videos):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "c.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"videos": videos}, f)
+            return run("review", path)[0]
+
+    def test_matching_thumbnails_do_not_hide_matching_titles(self):
+        res = self.review([{"id": str(i), "title": t, "look": self.LOOK} for i, t in enumerate(self.TITLES)])
+        self.assertEqual([g["videos"] for g in res["similar_titles"]], [["0", "2"]])
+        self.assertEqual((res["similar_titles"][0]["content"], res["similar_titles"][0]["may_be_a_show"]), ("unknown", False))
+        self.assertEqual(len(res["style_only"][0]["videos"]), 6)
+        self.assertEqual(res["lookalikes"], 0)
+
+    def test_matching_titles_are_not_called_a_matching_look(self):
+        res = self.review([{"id": str(i), "title": t} for i, t in enumerate(self.TITLES)])
+        self.assertEqual(res["style_only"], [])
+        self.assertEqual(len(res["similar_titles"]), 1)
+
+    def test_a_show_is_marked_as_a_show(self):
+        words = ["bridge", "candle", "ladder", "teapot", "anchor", "mirror"]
+        res = self.review([{"title": f"Can you solve the {w} riddle in ten seconds"} for w in words])
+        self.assertTrue(res["similar_titles"][0]["may_be_a_show"])
 
 
 class Files(unittest.TestCase):

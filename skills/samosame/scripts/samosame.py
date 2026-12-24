@@ -390,6 +390,21 @@ def title_openings(videos):
     return out[:5]
 
 
+def similar_titles(videos, pairs, alike):
+    """Titles that nearly match, kept apart from matching thumbnails so a shared look can't hide them."""
+    done = [set(g) for g in alike]
+    close = [{**p, "verdict": "title"} for p in pairs if not any({p["a"], p["b"]} <= g for g in done)
+             and any(w["where"] == "title" and w["level"] == 2 for w in p["why"])]
+    known = {frozenset((p["a"], p["b"])): p["verdict"] for p in pairs}
+    out = []
+    for g in groups(videos, close, ("title",)):
+        inside = [known[frozenset(x)] for x in itertools.combinations(g, 2)]
+        out.append({"videos": g, "titles": [names(videos)[i] for i in g],
+                    "content": "unknown" if "looks alike, content unknown" in inside else "compared",
+                    "may_be_a_show": len(g) >= max(4, len(videos) / 3)})
+    return out
+
+
 # ---------- input ----------
 def load(path):
     if os.path.getsize(path) > MAX_JSON:
@@ -472,7 +487,8 @@ def review(path):
                                   if any(p["verdict"] == "same story shape" for p in pairs if p["a"] in g and p["b"] in g)],
         "check_by_reading": sorted((p for p in pairs if p["verdict"] == "check"
                                     and not (p["a"] in flagged and p["b"] in flagged)), key=lambda p: -p["strength"])[:8],
-        "style_only": [{"videos": g} for g in groups(videos, pairs,
+        "similar_titles": similar_titles(videos, pairs, alike),
+        "style_only": [{"videos": g} for g in groups(videos, [p for p in pairs if any(w["where"] == "thumbnail" for w in p["why"])],
                        ("looks alike, content differs", "looks alike, content unknown"))],
         "content_unknown": any(p["verdict"] == "looks alike, content unknown" for p in pairs),
         "repeated_title_openings": title_openings(videos),

@@ -48,7 +48,7 @@ Put it in the working folder, videos in upload order.
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/samosame/scripts/samosame.py" review channel.json
 ```
 
-If it returns an `error`, fix the file and run it again. If code can't run here, compare by reading with the same rules below, and tell the user the measured check didn't run.
+If it returns an `error`, fix the file and run it again. If code can't run here, compare by reading with the same rules below, and say so in the report.
 
 ## 4. Decide
 
@@ -57,7 +57,8 @@ If it returns an `error`, fix the file and run it again. If code can't run here,
 | `groups` | Lookalikes. Report them. |
 | `same_story_to_confirm` | Read every video in the group and apply the swap test. |
 | `check_by_reading` | Read both and apply the swap test. Drop it if it fails. |
-| `style_only` | Same look, different content. This is branding: say it's fine. |
+| `similar_titles` | Nearly the same title. Report as "worth a look", even when the thumbnails are just branding. If `content` is `unknown`, ask for those scripts. If `may_be_a_show` is true, it's probably a series: judge the episodes, not the title format. |
+| `style_only` | Thumbnails that match. This is branding: say it's fine. |
 | `content_unknown: true` | They look alike, but you can't tell if the content repeats. Ask for those scripts. |
 | `ignored_branding`, `ignored_shared_lines` | Show names and sign-offs, left out on purpose. Mention at most once. |
 
@@ -65,11 +66,13 @@ If it returns an `error`, fix the file and run it again. If code can't run here,
 
 **Regular shows** (riddles, quizzes, recipes, reviews) are meant to share a format. Judge what's inside each episode. Call it repetition only when the content repeats too, such as the same riddle type with the same trick.
 
+You may add a pair the script missed, such as two titles with the same idea in different words. Say you noticed it by reading.
+
 A false alarm costs trust. When unsure, call it "worth a look", not a lookalike.
 
 ## 5. Report
 
-Reply in the language and script the user writes in. Use English by default, even when the videos are in Hindi or Hinglish. Keep it to about one phone screen before any rewrites.
+Reply in the language and script the user writes in. Use English by default, even when the videos are in Hindi or Hinglish. Keep it under 200 words before any new titles or rewrites, with nothing beyond what this section lists.
 
 **Voice:** open with one line, then drop the jokes. The review itself stays plain and useful. Skip the line if the user is upset, for example after losing ads.
 
@@ -84,10 +87,16 @@ Pick the line from the result, never from a feeling. If content couldn't be comp
 1. **The answer in one line,** after the opening line: "4 of your 10 videos tell the same story with the names changed."
 2. **Each group:** the real titles, what matches, and one short quote from the videos as proof.
 3. **What's fine:** name what works, such as a consistent look or a strong series.
-4. **What to change:** at most three fixes, most useful first, each tied to a named video.
+4. **What to change:** at most three fixes, most useful first. Each one names a video and says exactly what to change in it. Leave out advice that would fit any channel, such as "vary your openings".
 5. **What I couldn't check,** if anything.
 
-Say how many videos were compared. Don't show JSON, percentages, label names or file names unless asked. If nothing is alike, say so plainly and don't hunt for problems.
+**New titles:** when two titles are nearly the same, finish with two new titles for one of those videos. Follow section 6 to check them first. Use only facts you have, with `[add detail]` for the rest, and say only the titles were compared.
+
+**How it was checked:** say how many videos were compared, and whether the Samosame script measured them or you compared them by reading. Never imply it was measured if the script didn't run.
+
+**YouTube's rules:** mention them only if the user asks about monetization, in one or two sentences with a link to the policy. Say what the policy covers and what reviewers *may* check. Never say what they will notice, decide or do.
+
+Don't show JSON, percentages, label names or file names unless asked. If nothing is alike, say so plainly and don't hunt for problems.
 
 ## 6. Rewrite and prove it
 
