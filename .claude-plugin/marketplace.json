@@ -1,0 +1,12 @@
+{
+  "name": "samosame",
+  "description": "Samosame, the YouTube lookalike finder",
+  "owner": { "name": "Samosame" },
+  "plugins": [
+    {
+      "name": "samosame",
+      "source": "./",
+      "description": "Finds YouTube videos that look too alike, then helps you make the next one different."
+    }
+  ]
+}

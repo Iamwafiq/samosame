@@ -1,0 +1,46 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "Why Cats Hate Closed Doors",
+   "script": "A closed door is a patch of territory your cat can't check. It doesn't want to go in. It wants to know nothing changed. That's why it cries, you open up, and it just stands there looking at you."
+  },
+  {
+   "id": "v2",
+   "title": "I Tried Making Paper From Old Jeans",
+   "script": "First mistake, I used my mum's good blender. Denim does not blend. It wraps around the blade and smells like a burning tyre. On the fourth try, cut into tiny squares and boiled for three hours, it worked. The paper came out blue. Mum wrote her blender invoice on it."
+  },
+  {
+   "id": "v3",
+   "title": "The Chess Move Computers Called a Mistake",
+   "script": "The commentators thought he had touched the wrong piece. Giving up a rook for nothing, in a final. The engine dropped his chances to nine percent. Eleven moves later his opponent was looking at the board with both hands on his head."
+  },
+  {
+   "id": "v4",
+   "title": "What Pilots Do When Both Engines Stop",
+   "script": "They don't dive and nobody screams. A big jet can glide for over a hundred kilometres. One pilot flies, one reads a card, and the card is boring on purpose. The first line is simply: keep flying the aeroplane."
+  },
+  {
+   "id": "v5",
+   "title": "The Teacher Who Marked Every Answer Right",
+   "script": "Class seven, maths test, and everybody got full marks. We were thrilled for a day. Then she asked us to find our own mistakes, because she wasn't going to. I found six. I have never checked my work the old way since."
+  },
+  {
+   "id": "v6",
+   "title": "How to Fold a Fitted Sheet Without Crying",
+   "script": "Hands inside two corners. Bring them together and flip one over the other. Now do the same with the other pair. Lay it flat and it finally looks like a rectangle. If it doesn't, roll it into a ball and close the cupboard quickly."
+  },
+  {
+   "id": "v7",
+   "title": "The Island With More Bicycles Than People",
+   "script": "There are no cars here, not one. The ambulance is a cart. The fire engine is a very serious man with a very long hose. I rented a bike from a woman who told me to just leave it anywhere, someone would bring it home."
+  },
+  {
+   "id": "v8",
+   "title": "Why Your Voice Sounds Wrong on Recordings",
+   "script": "You hear yourself through bone, and bone adds bass. The microphone only gets the air. So the thin stranger on the recording is the one your friends have known all along. The good news is they like that person."
+  }
+ ],
+ "truth": [],
+ "note": "English, nothing planted: false-alarm test"
+}

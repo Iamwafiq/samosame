@@ -1,0 +1,17 @@
+# Keys and settings
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+# Creators' private files
+samosame-channel.json
+channel.json
+ideas.json
+# Generated
+__pycache__/
+*.pyc
+*.plugin
+.DS_Store
+# Private comparison tests
+evals/

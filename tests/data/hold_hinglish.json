@@ -1,0 +1,52 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "Is Raaz Ko Koi Nahi Jaanta: Bhangarh",
+   "script": "Dosto, kya aap jaante ho ki Bhangarh ka kila raat ko band kyu rehta hai? Log kehte hain ki wahan jo bhi gaya, wapas nahi aaya. Sarkar ne bhi board laga diya hai. Scientists bhi is raaz ko suljha nahi paaye. Agar aapko himmat hai toh comment mein likho, aap wahan raat bitaoge ya nahi?"
+  },
+  {
+   "id": "v2",
+   "title": "Papa Ka Purana Scooter",
+   "script": "Papa roz subah us scooter ko kapde se saaf karte the. Chalta woh kabhi nahi tha. Ek din maine keh diya, bech do ise. Unhone chaabi mere haath mein rakhi aur bole, isi pe teri maa ko pehli baar ghumane le gaya tha. Us din ke baad maine bhi kapda utha liya."
+  },
+  {
+   "id": "v3",
+   "title": "Is Raaz Ko Koi Nahi Jaanta: Kuldhara",
+   "script": "Dosto, kya aap jaante ho ki Kuldhara gaon ek raat mein khaali kyu ho gaya? Log kehte hain ki wahan jo bhi basa, zinda nahi bacha. Sarkar ne bhi board laga diya hai. Scientists bhi is raaz ko suljha nahi paaye. Agar aapko himmat hai toh comment mein likho, aap wahan raat bitaoge ya nahi?"
+  },
+  {
+   "id": "v4",
+   "title": "500 Rupaye Mein Poora Din Delhi",
+   "script": "Challenge simple hai, jeb mein paanch sau ka note aur poora din. Subah chole bhature, saath rupaye. Metro, pachaas. Dopahar mein galti ho gayi, momos dekh ke main ruk nahi paaya. Shaam tak teen rupaye bache the aur ghar bees kilometre door. Phir ek auto wale bhaiya ne pucha, YouTube wale ho kya?"
+  },
+  {
+   "id": "v5",
+   "title": "Is Raaz Ko Koi Nahi Jaanta: Roopkund",
+   "script": "Dosto, kya aap jaante ho ki Roopkund jheel mein itne saare kankaal kyu hain? Log kehte hain ki wahan jo bhi ruka, wapas nahi laut paaya. Sarkar ne bhi board laga diya hai. Scientists bhi is raaz ko suljha nahi paaye. Agar aapko himmat hai toh comment mein likho, aap wahan raat bitaoge ya nahi?"
+  },
+  {
+   "id": "v6",
+   "title": "Interview Mein Maine Sach Bol Diya",
+   "script": "HR ne pucha, aapki sabse badi kamzori kya hai. Maine bola, subah uthna. Woh hasi nahi. Usne likha. Phir pucha, toh late aaoge? Maine kaha, nahi, bas dukhi aaunga. Teen din baad mail aaya. Subject line thi: welcome, office gyarah baje khulta hai."
+  },
+  {
+   "id": "v7",
+   "title": "Chai Pehle Ya Doodh Pehle? Asli Jawab",
+   "script": "Do cup lo. Ek mein pehle doodh, ek mein pehle chai. Doosre cup mein doodh achanak bahut garam ho jaata hai aur uska protein phat ta hai, isliye swaad thoda jala hua lagta hai. Pehle cup mein garmi dheere badhti hai. Par ghar pe toh hum sab kuch ek saath ubaal dete hain, toh yeh behas hi bekaar hai."
+  },
+  {
+   "id": "v8",
+   "title": "Woh Number Jo Roz Call Karta Tha",
+   "script": "Raat ke theek do baje phone bajta. Koi bolta nahi, sirf saans. Saatve din maine keh diya, aap theek toh ho? Udhar se ek buzurg awaaz aayi, beta galat number hai, par tu roz utha leta hai. Unka beta usi purane number pe rehta tha. Ab har Sunday main call karta hoon."
+  }
+ ],
+ "truth": [
+  [
+   "v1",
+   "v3",
+   "v5"
+  ]
+ ],
+ "note": "Hinglish, 3 planted"
+}

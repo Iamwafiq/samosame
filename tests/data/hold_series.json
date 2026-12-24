@@ -1,0 +1,36 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "Riddle Night Ep 1 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. A man pushes his car to a hotel and loses all his money. What happened? Time's up. He was playing Monopoly. Follow for the next riddle."
+  },
+  {
+   "id": "v2",
+   "title": "Riddle Night Ep 2 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. I have cities but no houses, rivers but no water, and forests without a single tree. What am I? Time's up. A map. Follow for the next riddle."
+  },
+  {
+   "id": "v3",
+   "title": "Riddle Night Ep 3 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. Two fathers and two sons catch three fish, and each of them takes one home. How? Time's up. They are a grandfather, his son and his grandson. Follow for the next riddle."
+  },
+  {
+   "id": "v4",
+   "title": "Riddle Night Ep 4 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. The more you take away from me, the bigger I get. Every road crew has met me. Time's up. A hole. Follow for the next riddle."
+  },
+  {
+   "id": "v5",
+   "title": "Riddle Night Ep 5 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. She lives on the twentieth floor but rides the lift only to the twelfth, unless it is raining. Why? Time's up. She is short, and uses her umbrella to reach the button. Follow for the next riddle."
+  },
+  {
+   "id": "v6",
+   "title": "Riddle Night Ep 6 | Can You Solve This?",
+   "script": "Welcome back to Riddle Night. You have ten seconds. What gets wetter the more it dries? Think of your bathroom. Time's up. A towel. Follow for the next riddle."
+  }
+ ],
+ "truth": [],
+ "note": "Same show format, different riddles: should not be called lookalikes"
+}

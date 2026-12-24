@@ -1,0 +1,42 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "Garib Ladke Ki Kahani Jo Ameer Bana",
+   "script": "Ek gaon mein Raju naam ka ladka rehta tha. Uske paas school ki fees ke paise nahi the. Sab log uska mazaak udate the. Usne haar nahi maani aur raat ko dhabe par kaam kiya. Dus saal baad wahi Raju us gaon ka sabse bada businessman bana. Jo log haste the, aaj wahi salaam karte hain. Yaad rakhna, waqt sabka aata hai."
+  },
+  {
+   "id": "v2",
+   "title": "Train Mein Uncle Ne Seat Nahi Di",
+   "script": "Reservation mera tha, chaadar unki thi. Maine ticket dikhaya, unhone aankhein band kar li. Teen ghante main khada raha. Phir unki poti ne mujhe chips diye aur bola, dadaji ko sunai nahi deta, zor se bolo. Poora dabba has pada, aur dadaji sabse zyada."
+  },
+  {
+   "id": "v3",
+   "title": "Chai Wale Ki Beti Bani Officer",
+   "script": "Ek chhote shehar mein Pooja naam ki ladki rehti thi. Uske paas kitaabein kharidne ke paise nahi the. Mohalle wale uska mazaak banate the. Usne himmat nahi haari aur raat ko street light ke neeche padhai ki. Aath saal baad wahi Pooja us shehar ki sabse badi officer bani. Jo log taane dete the, aaj wahi salaam karte hain. Yaad rakhna, waqt sabka badalta hai."
+  },
+  {
+   "id": "v4",
+   "title": "Mummy Ko UPI Sikhana",
+   "script": "Pehla sawaal, paise jaate kahan hain. Doosra sawaal, wapas kaise aayenge. Maine ek rupaya bheja toh unhone screenshot frame karwane ko bola. Ab woh sabzi wale ko sikhati hain, aur har payment ke baad phone ko namaste karti hain."
+  },
+  {
+   "id": "v5",
+   "title": "Mazdoor Ka Beta Bana Doctor",
+   "script": "Ek basti mein Imran naam ka ladka rehta tha. Uske paas coaching ki fees ke paise nahi the. Rishtedaar uska mazaak udate the. Usne haar nahi maani aur din mein eent uthakar raat ko padhai ki. Barah saal baad wahi Imran us basti ka pehla doctor bana. Jo log haste the, aaj wahi line mein khade hain. Yaad rakhna, waqt sabka aata hai."
+  },
+  {
+   "id": "v6",
+   "title": "Office Ka AC Kaun Chalayega",
+   "script": "Sharma ji ko athaarah chahiye, Neha ko chhabbees. Remote ab ek dabbe mein band hai aur chaabi HR ke paas. Kal maine dekha HR khud shawl odh ke baithi thi. Is company mein garmi ka faisla koi nahi le sakta."
+  }
+ ],
+ "truth": [
+  [
+   "v1",
+   "v3",
+   "v5"
+  ]
+ ],
+ "note": "Hinglish rags-to-riches template, reworded"
+}

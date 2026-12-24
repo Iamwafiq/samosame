@@ -1,0 +1,63 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "The Village That Vanished in One Night",
+   "script": "In 1930, a fur trader walked into a small village by a frozen lake. He found something nobody could explain. The fires were still burning. The food was still on the table. But every single person was gone. Search teams looked for weeks. They found no footprints and no bodies. Some say it was a storm. Others say it was something far worse. To this day, nobody knows what happened. What do you think?"
+  },
+  {
+   "id": "v2",
+   "title": "How a Typo Cost One Company Millions",
+   "script": "A trader wants to sell one share for six hundred thousand. He types it backwards. Now he is selling six hundred thousand shares for one unit each. The system shows a warning. He clicks past it, because it always shows a warning. Within minutes the whole market is falling. His boss tries to cancel the order, and the exchange refuses. The lesson his company learned was not about typing. It was about alarms that go off so often people stop reading them."
+  },
+  {
+   "id": "v3",
+   "title": "The Ship That Vanished in One Night",
+   "script": "In 1872, a sailor climbed onto a drifting ship in the middle of the ocean. He found something nobody could explain. The sails were still up. The food was still on the table. But every single person was gone. Search teams looked for months. They found no damage and no bodies. Some say it was a storm. Others say it was something far worse. To this day, nobody knows what happened. What do you think?"
+  },
+  {
+   "id": "v4",
+   "title": "I Slept in India's Loneliest Railway Station",
+   "script": "So it's eleven at night, my phone has four percent, and the last train just left without me. The station master looks at me and laughs. He says, you're the first passenger who has missed it on purpose. We made tea on his little stove. He told me he counts the goats on platform two when he can't sleep. By sunrise I had learned all their names, and honestly, I didn't want my train to come."
+  },
+  {
+   "id": "v5",
+   "title": "The Lighthouse That Vanished Its Keepers",
+   "script": "In 1900, a supply boat reached a lonely lighthouse in the north. The captain found something nobody could explain. The beds were still made. The food was still on the table. But every single keeper was gone. Search teams looked for days. They found no letters and no bodies. Some say it was a wave. Others say it was something far worse. To this day, nobody knows what happened. What do you think?"
+  },
+  {
+   "id": "v6",
+   "title": "Why Old Maps Have Fake Towns",
+   "script": "Mapmakers had a problem with thieves. If you copy my map, how do I prove it in court? So they invented towns. Tiny ones, on roads nobody uses. If the fake town turned up on your map, you had been caught. One of those towns has a twist: somebody opened a shop there and named it after the map, so the fake place became a real one."
+  },
+  {
+   "id": "v7",
+   "title": "Can You Trust Your Own Memory? Try This",
+   "script": "Read these words slowly: bed, rest, tired, dream, wake, pillow. Now look away and tell me whether I said sleep. Most of you are sure I did. I didn't. Your brain filled the gap because it fits. Witnesses do this in courtrooms every week, and they aren't lying. They remember it perfectly. It simply never happened."
+  },
+  {
+   "id": "v8",
+   "title": "The Plane That Vanished in One Night",
+   "script": "In 1948, a radio operator picked up a message from a passenger plane near the islands. He heard something nobody could explain. The engines were still running. The weather was still clear. But every single passenger was gone by morning. Search teams looked for weeks. They found no wreckage and no bodies. Some say it was a fault. Others say it was something far worse. To this day, nobody knows what happened. What do you think?"
+  },
+  {
+   "id": "v9",
+   "title": "My Grandmother's Locked Drawer",
+   "script": "Nani never let anyone touch the third drawer. When she passed, my uncle brought a screwdriver. Inside were forty two envelopes, one for each year of her marriage. Every envelope held the same thing: a cinema ticket. My grandfather had told us all his life that he hated films. We sat on the kitchen floor and watched her favourite one that night, all nine of us."
+  },
+  {
+   "id": "v10",
+   "title": "3 Heists That Failed for Stupid Reasons",
+   "script": "Number one: the getaway driver parked in a tow zone. Number two: a gang spent two months digging a tunnel and came up inside the police canteen. Number three is my favourite. The robber wrote his demand on the back of his own electricity bill, address and all. He later complained that the bank had not returned it."
+  }
+ ],
+ "truth": [
+  [
+   "v1",
+   "v3",
+   "v5",
+   "v8"
+  ]
+ ],
+ "note": "tuning set"
+}

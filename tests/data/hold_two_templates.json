@@ -1,0 +1,57 @@
+{
+ "videos": [
+  {
+   "id": "v1",
+   "title": "5 Foods That Destroy Your Focus",
+   "script": "Number five, white bread. It spikes your sugar and crashes your brain by noon. Number four, cola. Number three, packet noodles. Number two will shock you, fruit juice. And number one, the food you eat every day, is breakfast cereal. Save this before you forget."
+  },
+  {
+   "id": "v2",
+   "title": "He Sold Umbrellas in a Desert Town",
+   "script": "Everyone in the market laughed at Farid's stall. It hadn't rained in six years. He never argued. He just told customers to open one at noon. By the second week the whole street was walking in small round shadows, and Farid had stopped calling them umbrellas."
+  },
+  {
+   "id": "v3",
+   "title": "5 Habits That Destroy Your Sleep",
+   "script": "Number five, late coffee. It stays in your blood and wrecks your night by two. Number four, bright bulbs. Number three, heavy dinners. Number two will shock you, long naps. And number one, the habit you do every day, is scrolling in bed. Save this before you forget."
+  },
+  {
+   "id": "v4",
+   "title": "She Sold Ice in a Snow Village",
+   "script": "Everyone in the village laughed at Mira's shop. It hadn't melted in nine months. She never argued. She just told customers to come back in June. By the second summer the whole village was queuing at her door, and Mira had stopped calling it a shop."
+  },
+  {
+   "id": "v5",
+   "title": "What Happens Inside a Black Box Recorder",
+   "script": "It isn't black. It's orange, so divers can spot it. Inside is a memory chip wrapped in enough insulation to survive an hour of burning fuel. Investigators listen with the family's permission, usually once, usually in silence."
+  },
+  {
+   "id": "v6",
+   "title": "5 Apps That Destroy Your Battery",
+   "script": "Number five, weather widgets. They wake your phone and drain your charge by lunch. Number four, maps. Number three, live wallpapers. Number two will shock you, email. And number one, the app you open every day, is your camera roll. Save this before you forget."
+  },
+  {
+   "id": "v7",
+   "title": "He Sold Mirrors in a Blind School",
+   "script": "Everyone in the staff room laughed at Tomas's offer. Nobody there had seen a mirror in years. He never argued. He just told pupils to touch the cold glass at dawn. By the second month the whole school was reading the weather with their palms, and Tomas had stopped calling them mirrors."
+  },
+  {
+   "id": "v8",
+   "title": "Learning to Whistle at Forty",
+   "script": "My daughter can do it. The milkman can do it. I sound like a slow puncture. Week three, in the car, at a red light, one clean note came out. I was so surprised I missed the green, and the man behind me whistled perfectly."
+  }
+ ],
+ "truth": [
+  [
+   "v1",
+   "v3",
+   "v6"
+  ],
+  [
+   "v2",
+   "v4",
+   "v7"
+  ]
+ ],
+ "note": "two templates in one channel"
+}
