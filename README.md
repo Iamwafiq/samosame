@@ -131,4 +131,4 @@ Bug reports are welcome, especially false alarms: two videos Samosame called ali
 
 [MIT](LICENSE)
 
-Samosame is an independent project. It isn't made, approved or sponsored by YouTube, Google, Anthropic. Their names belong to their owners.
+Samosame is an independent project. It isn't made, approved or sponsored by YouTube, Google, Anthropic or any other company named here. Their names belong to their owners.
