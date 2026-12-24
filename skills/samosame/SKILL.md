@@ -87,10 +87,10 @@ Pick the line from the result, never from a feeling. If content couldn't be comp
 1. **The answer in one line,** after the opening line: "4 of your 10 videos tell the same story with the names changed."
 2. **Each group:** the real titles, what matches, and one short quote from the videos as proof.
 3. **What's fine:** name what works, such as a consistent look or a strong series.
-4. **What to change:** at most three fixes, most useful first. Each one names a video and says exactly what to change in it. Leave out advice that would fit any channel, such as "vary your openings".
+4. **What to change:** at most three fixes, most useful first. Each one names a video and says what to change it to, not just that it should change. Weak: "Retitle the bridges video." Good: "Build the bridges video around one bridge and the night it fell." Leave out advice that would fit any channel, such as "vary your openings".
 5. **What I couldn't check,** if anything.
 
-**New titles:** when two titles are nearly the same, finish with two new titles for one of those videos. Follow section 6 to check them first. Use only facts you have, with `[add detail]` for the rest, and say only the titles were compared.
+**New titles:** when two titles are nearly the same, finish with two new titles for one of those videos. Follow section 6 to check them first. Use only facts you have, with `[add detail]` for the rest, and say only the titles were compared. A new title must also be one people would click: lead with one person, moment, question or surprise from the video. If it could sit on any channel, or reads like a school essay, write another.
 
 **How it was checked:** say how many videos were compared, and whether the Samosame script measured them or you compared them by reading. Never imply it was measured if the script didn't run.
 

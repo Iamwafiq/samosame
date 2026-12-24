@@ -130,12 +130,17 @@ def clean_titles(titles):
     for t in titles:
         t = re.sub(r"[#@]\S+", " ", t)
         parts.append([p.strip() for p in re.split(r"\s*[|•·–—]\s*|\s+-\s+", t) if p.strip()])
-    count = {}
+    # A name set apart at the start or end of three titles is branding, even if other videos don't use it.
+    count, apart = {}, {}
     for ps in parts:
-        for p in {" ".join(tokens(p)) for p in ps}:
+        ps = [" ".join(tokens(p)) for p in ps]
+        for p in set(ps):
             count[p] = count.get(p, 0) + 1
+        if len(ps) > 1:
+            for p in {ps[0], ps[-1]}:
+                apart[p] = apart.get(p, 0) + 1
     need = max(3, 0.6 * len(titles))
-    brand = {p for p, c in count.items() if p and c >= need}
+    brand = {p for p, c in count.items() if p and (c >= need or apart.get(p, 0) >= 3)}
     cleaned = []
     for t, ps in zip(titles, parts):
         keep = [p for p in ps if " ".join(tokens(p)) not in brand]

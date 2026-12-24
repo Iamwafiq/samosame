@@ -60,6 +60,20 @@ class Titles(unittest.TestCase):
         self.assertEqual(res["style_only"], [])
         self.assertEqual(len(res["similar_titles"]), 1)
 
+    def test_a_tagline_on_some_videos_is_branding(self):
+        tag = " | Slow Stories For Bedtime"
+        titles = ["Why old kings had terrible teeth" + tag, "Why old farmers all had the same limp" + tag, "How salt built three cities" + tag,
+                  "The clock nobody could stop" + tag] + [f"{w} and the lost {x}" for w, x in
+                  (("Marta", "key"), ("Oskar", "boat"), ("Lena", "map"), ("Tom", "bell"), ("Ines", "coat"), ("Piet", "goat"))]
+        res = self.review([{"title": t} for t in titles])
+        self.assertEqual(res["ignored_branding"], ["slow stories for bedtime"])
+        self.assertFalse(any("Slow Stories" in t for g in res["similar_titles"] for t in g["titles"]))
+
+    def test_repeated_titles_without_a_divider_are_not_branding(self):
+        res = self.review([{"title": t} for t in self.TITLES[:4] + ["The strangest bridges of the ancient world"] * 2 + ["Tea", "Rain", "Ink", "Wool"]])
+        self.assertEqual(res["ignored_branding"], [])
+        self.assertEqual(len(res["similar_titles"][0]["videos"]), 4)
+
     def test_a_show_is_marked_as_a_show(self):
         words = ["bridge", "candle", "ladder", "teapot", "anchor", "mirror"]
         res = self.review([{"title": f"Can you solve the {w} riddle in ten seconds"} for w in words])
