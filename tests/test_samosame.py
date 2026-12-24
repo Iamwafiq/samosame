@@ -1,4 +1,4 @@
-import itertools, json, os, subprocess, sys, tempfile, time, unittest
+import itertools, json, os, random, subprocess, sys, tempfile, time, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "..", "skills", "samosame", "scripts", "samosame.py")
@@ -107,6 +107,69 @@ class Files(unittest.TestCase):
         t = time.time()
         res, _ = run("review", self.write("c.json", {"videos": vids}))
         self.assertEqual(res["videos"], 100)
+        self.assertLess(time.time() - t, 60)
+
+
+class Thumbnails(unittest.TestCase):
+    """Drawn here, so no real channel's images are stored in the repo."""
+
+    def setUp(self):
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow is not installed")
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.Image, self.Draw = Image, ImageDraw
+
+    def draw(self, name, backdrop, picture, words, seed):
+        """Different random shapes each time: picture and words are left-to-right areas."""
+        rnd = random.Random(seed)
+        im = self.Image.new("RGB", (640, 360), backdrop)
+        d = self.Draw.Draw(im)
+        x0, x1 = picture
+        for _ in range(5):
+            w, h = rnd.randint(110, 170), rnd.randint(130, 220)
+            x, y = rnd.randint(x0, x1 - w), rnd.randint(60, 360 - h)
+            rnd.choice([d.ellipse, d.rectangle])((x, y, x + w, y + h), fill=tuple(rnd.randint(0, 200) for _ in range(3)))
+        for row in range(3):
+            d.rectangle((words[0], 90 + row * 60, words[1] - rnd.randint(0, 60), 130 + row * 60), fill=(128, 0, 128))
+        im.save(os.path.join(self.dir.name, name))
+
+    def review(self, videos):
+        path = os.path.join(self.dir.name, "c.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"videos": videos}, f)
+        return run("review", path)[0]
+
+    def channel(self):
+        titles = ["Roman bread", "Viking winters", "Castle plumbing", "Silk Road inns", "Desert wells", "Harbour cats"]
+        for i in range(4):
+            self.draw(f"{i}.png", (250, 250, 250), (330, 640), (20, 300), i)
+        self.draw("4.png", (230, 120, 10), (330, 640), (20, 300), 4)  # another colour
+        self.draw("5.png", (250, 250, 250), (0, 310), (340, 620), 5)   # mirrored
+        return [{"id": str(i), "title": t, "thumbnail": f"{i}.png"} for i, t in enumerate(titles)]
+
+    def test_same_layout_with_different_drawings(self):
+        res = self.review(self.channel())
+        self.assertEqual([g["videos"] for g in res["style_only"]], [["0", "1", "2", "3"]])
+
+    def test_layout_alone_is_never_a_lookalike(self):
+        res = self.review(self.channel())
+        self.assertEqual(res["lookalikes"], 0)
+        self.assertTrue(res["content_unknown"])
+
+    def test_labels_that_disagree_overrule_the_layout(self):
+        videos = self.channel()[:2]
+        videos[0]["look"] = {"background": "white", "subject": "drawing", "position": "right", "text_amount": "3-5-words", "text_colour": "black"}
+        videos[1]["look"] = {"background": "white", "subject": "face", "position": "full", "text_amount": "1-2-words", "text_colour": "red"}
+        self.assertEqual(self.review(videos)["style_only"], [])
+
+    def test_many_thumbnails_finish(self):
+        for i in range(100):
+            self.draw(f"{i}.png", (250, 250, 250), (330, 640), (20, 300), i)
+        t = time.time()
+        self.review([{"title": f"video {i}", "thumbnail": f"{i}.png"} for i in range(100)])
         self.assertLess(time.time() - t, 60)
 
 

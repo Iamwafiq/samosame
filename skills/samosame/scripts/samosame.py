@@ -199,6 +199,9 @@ def compare_tags(a, b, fields, minimum):
 
 
 # ---------- thumbnails ----------
+LAYOUT_COVER, LAYOUT_MATCH = 0.30, 0.40
+
+
 def fingerprint(path, base):
     from PIL import Image, ImageOps
     Image.MAX_IMAGE_PIXELS = 40_000_000
@@ -223,7 +226,51 @@ def fingerprint(path, base):
         k = 72 + min(3, val // 64) * 6 if s < 40 or val < 35 else (hh * 24 // 256) * 3 + min(2, val // 86)
         hist[k] += 1
     total = sum(hist)
-    return {"bits": bits, "hist": [x / total for x in hist], "grid": px(im.resize((8, 5)))}
+    return {"bits": bits, "hist": [x / total for x in hist], "grid": px(im.resize((8, 5))),
+            **backdrop(px(im.resize((160, 90))))}
+
+
+def backdrop(pixels):
+    """The main colour around the edge, how much of the edge it covers, and which parts of the picture it fills."""
+    edge = [pixels[y * 160 + x] for y in range(90) for x in range(160) if y < 6 or x < 6 or x > 153]
+    buckets = {}
+    for p in edge:
+        buckets.setdefault((p[0] // 32, p[1] // 32, p[2] // 32), []).append(p)
+    top = max(buckets.values(), key=len)
+    main = [sum(c) / len(top) for c in zip(*top)]
+    near = lambda p: abs(p[0] - main[0]) + abs(p[1] - main[1]) + abs(p[2] - main[2]) < 90
+    plan, shades = [0] * 144, [{} for _ in range(12)]
+    for i, p in enumerate(pixels):
+        if near(p):
+            plan[i // 1600 * 16 + i % 160 // 10] += 1
+        cell, key = shades[i // 4800 * 4 + i % 160 // 40], (p[0] // 48, p[1] // 48, p[2] // 48)
+        cell[key] = cell.get(key, 0) + 1
+    # Words use few colours and pictures use many, which tells the two apart.
+    variety = [sum(n >= 12 for n in cell.values()) for cell in shades]
+    return {"main": main, "cover": sum(map(near, edge)) / len(edge), "plan": plan, "variety": variety}
+
+
+def alike(p, q):
+    """How closely two lists rise and fall together, from -1 to 1."""
+    mp, mq = sum(p) / len(p), sum(q) / len(q)
+    spread = sum((x - mp) ** 2 for x in p) * sum((y - mq) ** 2 for y in q)
+    return sum((x - mp) * (y - mq) for x, y in zip(p, q)) / spread ** 0.5 if spread else 0.0
+
+
+def same_layout(a, b):
+    """Same plain backdrop with things in the same places, even when the drawings differ."""
+    if min(a["cover"], b["cover"]) < LAYOUT_COVER or sum(abs(x - y) for x, y in zip(a["main"], b["main"])) > 60:
+        return False
+    mirrored = [b["variety"][y * 4 + 3 - x] for y in range(3) for x in range(4)]
+    if alike(a["variety"], b["variety"]) < max(0, alike(a["variety"], mirrored)):
+        return False
+    for dy in (0, -1, 1):
+        for dx in (0, -1, 1):
+            cells = [(y * 16 + x, (y - dy) * 16 + x - dx) for y in range(max(0, dy), min(9, 9 + dy))
+                     for x in range(max(0, dx), min(16, 16 + dx))]
+            if alike([a["plan"][i] for i, _ in cells], [b["plan"][j] for _, j in cells]) >= LAYOUT_MATCH:
+                return True
+    return False
 
 
 def compare_images(a, b):
@@ -277,18 +324,20 @@ def judge(a, b):
     tag = compare_tags(a.get("look"), b.get("look"), LOOK, 5)
     if tag:
         H = max(H, level(tag["ratio"], 0.65, 0.83))
-    if H:
-        detail = f"image match {round(img['score'] * 100)}%" if img else ""
+    # A shared layout can only ever mean "same look", and labels that disagree overrule it.
+    L = bool(img) and (not tag or tag["ratio"] >= 0.5) and same_layout(a["_i"], b["_i"])
+    if H or L:
+        detail = "same layout" if L else f"image match {round(img['score'] * 100)}%" if img else ""
         if tag and tag["same"]:
             detail += ("; " if detail else "") + "same " + ", ".join(tag["same"]).replace("_", " ")
-        why.append({"where": "thumbnail", "level": H, "detail": detail})
+        why.append({"where": "thumbnail", "level": 2 if L else H, "detail": detail})
 
     knows_content = bool(s or d)
     if s and s["copied"] >= 0.45:
         verdict = "near-copy"
     elif S == 2 or (S == 1 and D == 2) or (D == 2 and T == 2) or (D == 2 and H == 2 and S):
         verdict = "same template"
-    elif T == 2 or H == 2 or (T and H):
+    elif T == 2 or H == 2 or L or (T and H):
         verdict = "same story shape" if D == 2 else "check" if S else \
                   "looks alike, content differs" if knows_content else "looks alike, content unknown"
     elif D == 2:
@@ -298,7 +347,7 @@ def judge(a, b):
     else:
         verdict = "different"
     strength = max(S / 2 * (0.6 + 0.4 * min(1, (s or {}).get("frame", 0) / 0.6)) if s else 0, D / 2 * 0.55) \
-        + 0.12 * T + 0.08 * H
+        + 0.12 * T + 0.08 * (2 if L else H)
     return {"a": a["id"], "b": b["id"], "verdict": verdict, "strength": round(strength, 3), "why": why}
 
 
